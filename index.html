@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riset Marketplace Produk Digital — Matriks Keputusan Coloring Pages</title>
+<meta name="description" content="Web app matriks keputusan untuk memilih 2-3 platform terbaik menjual digital coloring pages: skor berbobot, preset skenario, perbandingan platform, dan simulasi fee. Proyek konsep berdasarkan brief Portolabs.">
+<meta property="og:title" content="Riset Marketplace Produk Digital">
+<meta property="og:description" content="Pilih 2-3 platform terbaik buat jualan digital coloring pages pakai matriks keputusan berbobot. Proyek konsep, bukan klien berbayar.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Riset Marketplace Produk Digital","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Matriks keputusan memilih platform jualan digital coloring pages. Proyek konsep berdasarkan brief Portolabs."}
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">Proyek konsep &middot; brief Portolabs</p>
+  <h1>Riset Marketplace Produk Digital</h1>
+  <p class="sub">Briefnya sederhana: menemukan 2&ndash;3 platform terbaik untuk menjual <em>digital coloring pages</em>.
+  Di sini saya ubah jadi matriks keputusan yang bisa digeser-geser bobotnya, jadi rekomendasinya ngikutin
+  prioritas penjualnya, bukan asal tebak.</p>
+  <p class="warn">Catatan jujur: skor platform di halaman ini <strong>data contoh</strong> untuk demonstrasi metode.
+  Fee dan kebijakan platform berubah-ubah, jadi sebelum benar-benar jualan, cek dulu halaman resmi masing-masing platform.</p>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="preset-title">
+    <h2 id="preset-title">1. Mulai dari skenario</h2>
+    <div class="preset-row" id="preset-row"></div>
+    <p class="hint">Atau geser sendiri bobot kriterianya di bawah. Bobot tersimpan otomatis di browser ini.</p>
+    <div class="weights" id="weights"></div>
+  </section>
+
+  <section class="card" aria-labelledby="rank-title">
+    <h2 id="rank-title">2. Peringkat platform</h2>
+    <div class="toolbar">
+      <label>Cari <input type="search" id="search" placeholder="nama platform / kata kunci"></label>
+      <label>Tipe
+        <select id="type-filter">
+          <option value="semua">Semua</option>
+          <option value="marketplace">Marketplace (ada traffic bawaan)</option>
+          <option value="storefront">Storefront (toko sendiri)</option>
+        </select>
+      </label>
+      <button type="button" id="export-csv">Ekspor peringkat (CSV)</button>
+    </div>
+    <div id="ranking"></div>
+  </section>
+
+  <section class="card" aria-labelledby="compare-title">
+    <h2 id="compare-title">3. Bandingkan pilihan teratas</h2>
+    <p class="hint">Centang maksimal 3 platform di daftar peringkat, lalu lihat perbandingannya di sini.</p>
+    <div id="compare"></div>
+  </section>
+
+  <section class="card" aria-labelledby="fee-title">
+    <h2 id="fee-title">4. Simulasi fee</h2>
+    <p class="hint">Angka fee di sini asumsi yang kamu isi sendiri, bukan fee resmi platform mana pun.
+    Isi sesuai halaman pricing resmi platform yang lagi kamu pertimbangkan.</p>
+    <form class="fee-form" id="fee-form">
+      <label>Harga jual (USD) <input type="number" id="fee-price" min="0" step="0.01" value="7"></label>
+      <label>Fee persen (%) <input type="number" id="fee-percent" min="0" max="100" step="0.1" value="10"></label>
+      <label>Fee tetap per penjualan (USD) <input type="number" id="fee-fixed" min="0" step="0.01" value="0.3"></label>
+      <label>Penjualan per bulan <input type="number" id="fee-units" min="0" step="1" value="30"></label>
+    </form>
+    <div class="fee-result" id="fee-result" aria-live="polite"></div>
+  </section>
+
+  <section class="card" aria-labelledby="method-title">
+    <h2 id="method-title">Cara membaca hasilnya</h2>
+    <ul class="method">
+      <li><strong>Marketplace</strong> menang di traffic bawaan, kalah di kontrol brand dan persaingan.</li>
+      <li><strong>Storefront</strong> menang di kontrol dan margin, tapi traffic harus dibawa sendiri.</li>
+      <li>Kombinasi yang umum masuk akal: satu marketplace buat penemuan produk, satu storefront buat pembeli yang datang dari kanal sendiri. Itu sebabnya briefnya minta 2&ndash;3 platform, bukan satu.</li>
+      <li>Detail metode dan checklist verifikasi fee ada di <code>riset.md</code> di repo ini.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Proyek konsep berdasarkan brief Portolabs
+  &ldquo;<a href="https://portolabs.id/app/brief/riset-marketplace-produk-digital">Riset marketplace produk digital</a>&rdquo;,
+  bukan klien berbayar. Nama platform disebut untuk keperluan riset perbandingan, skornya data contoh.</p>
+</footer>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
